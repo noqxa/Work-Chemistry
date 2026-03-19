@@ -1,0 +1,390 @@
+# Business Chemistry Web Application - Development Prompt
+
+## Project Overview
+
+Build a sophisticated web application that assesses Business Chemistry personality types based on Deloitte's Business Chemistry framework. The app evaluates users across four personality types: Pioneer (P), Driver (D), Integrator (I), and Guardian (G), providing percentage distributions, visual representations, and actionable insights for improving workplace relationships.
+
+## Core Features
+
+### 1. Personality Assessment Module
+
+**Assessment Questions (19 total):**
+
+Question 01 - In general, this person tends to
+a) Tolerate confrontation
+b) Avoid confrontation
+c) I do not know
+
+Question 02 - This person is emotionally
+a) Expressive
+b) Contained
+c) I do not know
+
+Question 03 - In group situations, this person is likely to
+a) Take charge
+b) Contribute as a team player
+c) I do not know
+
+Question 04 - This person is probably more
+a) Risk avoidant
+b) Risk tolerant
+c) I do not know
+
+Question 05 - This person likes to focus on
+a) The big picture
+b) The details
+c) I do not know
+
+Question 06 - This person tends to make decisions
+a) Deliberately
+b) Quickly
+c) I do not know
+
+Question 07 - This person
+a) Is comfortable not knowing all the answers
+b) Likes to know all the answers
+c) I do not know
+
+Question 08 - This person tends to be
+a) Outgoing around new people
+b) Quiet around new people
+c) I do not know
+
+Question 09 - This person would probably prefer meetings with
+a) A structured agenda
+b) A brainstorming session
+c) I do not know
+
+Question 10 - This person is very skilled with
+a) Numbers
+b) Words
+c) I do not know
+
+Question 11 - I would like to describe this person as more
+a) Direct - Stating the facts bluntly
+b) Diplomatic - Considering the impact on others' feelings
+c) I do not know
+
+Question 12 - When working with others, this person seems to be
+a) More focused on the objective than on emotions and social cues
+b) Very attuned to emotions and social cues (Tone of voice, body language)
+c) I do not know
+
+Question 13 - In making decisions, this person believes that
+a) Consensus is not a priority
+b) Consensus is essential
+c) I do not know
+
+Question 14 - This person probably prefers
+a) Competition
+b) Harmony
+c) I do not know
+
+Question 15 - This person's workstyle is more
+a) Fluid
+b) Methodical
+c) I do not know
+
+Question 16 - When it comes to technology, this person is
+a) On the cutting edge
+b) Slower to adapt
+c) I do not know
+
+Question 17 - This person is more
+a) Realistic
+b) Creative
+c) I do not know
+
+Question 18 - This person tends to treat colleagues as
+a) Coworkers, and peers to keep relationships at a professional level
+b) Friends, and tries to get to know them on a personal level
+c) I do not know
+
+Question 19 - I would describe this person as someone who
+a) Adapts to new environments easily
+b) Takes time to adapt to new environments
+c) I do not know
+
+**Assessment Flow:**
+
+- Progressive question display (one question at a time or paginated)
+- Progress indicator showing completion percentage
+- Smooth transitions between questions
+- Ability to go back and change answers
+- All questions must be answered before submission (except "I do not know" is acceptable)
+
+### 2. Results Analysis System
+
+**Personality Type Framework:**
+Based on Deloitte's Business Chemistry, calculate percentage distribution across four types:
+
+- **Pioneer (P)**: Value possibilities, spark energy/imagination, outgoing, spontaneous, adaptable, risk-taking, big-picture focus, creative
+- **Driver (D)**: Value challenge/momentum, quantitative/analytical, logical, competitive, experimental, fast-paced, direct, less focused on consensus
+- **Integrator (I)**: Value connection/relationships, empathetic, diplomatic, relationship-focused, team player, consensus-driven, people-oriented, harmonious
+- **Guardian (G)**: Value stability/structure, practical, detail-oriented, reserved, methodical, risk-avoidant, organized, process-driven
+
+**Scoring Logic:**
+Each answer should map to specific personality types. For example:
+
+- Q1a (Tolerate confrontation) → Driver/Pioneer traits
+- Q1b (Avoid confrontation) → Integrator/Guardian traits
+- Q2a (Expressive) → Pioneer/Integrator traits
+- Q2b (Contained) → Driver/Guardian traits
+
+Calculate final percentages ensuring they sum to 100%. "I do not know" answers should distribute neutrally or be excluded from calculations.
+
+**Analysis Output:**
+
+1. **Summary Overview**: 2-3 paragraph personality description synthesizing the user's type blend
+2. **Percentage Breakdown**: Clear display of % across all 4 types
+3. **Strengths**: 5-7 key strengths based on dominant types
+4. **Potential Blind Spots/Weaknesses**: 4-5 areas for development
+5. **Improvement Recommendations**: Actionable strategies for personal growth
+
+### 3. Visual Representation - 3D Spherical Graph
+
+**Specifications:**
+
+- Interactive 3D sphere using Three.js or similar library
+- Four quadrants representing P, D, I, G types
+- Color coding:
+    - Pioneer: Yellow/Gold (`#FFD700`)
+    - Driver: Red/Coral (`#FF6B6B`)
+    - Integrator: Green/Teal (`#4ECDC4`)
+    - Guardian: Blue/Navy (`#45B7D1`)
+- User's personality plotted as a point/marker on the sphere based on their percentage distribution
+- Hoverable tooltips showing exact percentages
+- Smooth rotation and zoom capabilities
+- Legend clearly identifying each quadrant
+
+### 4. Colleague Assessment Feature
+
+**Functionality:**
+
+- Users can assess multiple colleagues using the same 19 questions
+- Each colleague gets a unique profile with:
+    - Name/identifier
+    - Personality type percentages
+    - Visual marker on the 3D sphere (different color/shape from user)
+    - Timestamp of assessment
+- Store colleague data persistently
+- Display all colleagues on the same 3D sphere for comparison
+
+**Relationship Analysis:**
+When viewing a specific colleague:
+
+1. **Compatibility Overview**: How their chemistry aligns or differs from user's
+2. **Potential Friction Points**: Where personalities may clash
+3. **Collaboration Strengths**: Where they complement each other
+4. **Communication Strategy**: Specific recommendations for effective interaction
+
+Example insights:
+
+- "As a Driver-Pioneer, you value quick decisions. Your colleague (Guardian-Integrator) prefers methodical consensus. **Tip**: Share your reasoning process and build in time for their thorough review."
+- "You both score high on Integrator traits—leverage this for team-building but watch for decision paralysis."
+
+**Best Practices Library:**
+For each personality type pairing, provide:
+
+- **Communication style**: How to phrase requests, give feedback
+- **Meeting preferences**: Structure vs. flexibility
+- **Decision-making**: Timeline and process considerations
+- **Conflict resolution**: Approaches that resonate
+- **Motivation factors**: What drives them
+
+### 5. Stakeholder Map Generator
+
+**Features:**
+
+- Visual canvas for mapping stakeholders
+- Drag-and-drop interface for positioning stakeholders
+- Multiple view options:
+    - Power/Interest grid
+    - Influence/Impact matrix
+    - Custom axes (user-defined)
+- Integration with colleague assessments - pull personality data automatically
+- Visual indicators:
+    - Personality type color coding
+    - Relationship strength (line thickness/color)
+    - Influence level (node size)
+- Export capabilities (PNG, PDF, JSON)
+- Save multiple stakeholder maps
+- Annotations and notes on each stakeholder
+
+**Adjustable Elements:**
+
+- Add/remove stakeholders
+- Reposition nodes freely
+- Edit labels and descriptions
+- Change relationship connections
+- Adjust axis labels and ranges
+- Filter by personality type or other criteria
+
+### 6. Data Persistence (Do not add yet)
+
+**Storage Requirements:**
+
+- User authentication (email/password or OAuth)
+- Local storage fallback for unauthenticated users
+- Database schema:
+    - Users table (id, email, name, created_at)
+    - Assessments table (id, user_id, assessment_data, percentages, created_at)
+    - Colleagues table (id, user_id, name, assessment_data, percentages, notes, created_at)
+    - Stakeholder_maps table (id, user_id, map_name, map_data, created_at, updated_at)
+- All data encrypted and GDPR compliant
+- Export all data functionality
+
+## Design System & UI/UX
+
+**Design Philosophy:**
+
+- **Unorthodox yet intuitive**: Break traditional patterns while maintaining usability
+- **Futuristic aesthetic**: Glassmorphism, depth, subtle animations, micro-interactions
+- **Apple-inspired**: Clean, minimal, attention to detail, generous whitespace, premium feel
+- **Airbnb-inspired**: Warm, welcoming, human-centered, clear information hierarchy
+
+**Visual Design:**
+
+**Color Palette:**
+
+- Primary: Deep space blue (`#0A0E27`)
+- Secondary: Soft white/cream (`#F8F9FA`)
+- Accent: Gradient overlays (subtle purple-to-blue, gold highlights)
+- Personality colors: Yellow (Pioneer), Red (Driver), Green (Integrator), Blue (Guardian)
+
+**Typography:**
+
+- Primary font: SF Pro Display / Inter (clean, modern, highly readable)
+- Headings: 600-700 weight
+- Body: 400-500 weight
+- Generous line-height (1.6-1.8)
+- Fluid type scaling
+
+**Components:**
+
+1. **Cards/Panels**:
+    - Glassmorphic backgrounds (blur, subtle transparency)
+    - Soft shadows with colored glows
+    - Rounded corners (12-20px radius)
+    - Hover states with gentle lift effect
+2. **Buttons**:
+    - Primary: Gradient fills with subtle animation
+    - Ghost buttons for secondary actions
+    - Micro-interactions (ripple effect, scale transform)
+    - Loading states with skeleton screens
+3. **Forms/Questions**:
+    - Large, tappable answer options
+    - Visual feedback on selection (glow, scale, checkmark animation)
+    - Smooth page transitions (slide, fade)
+    - Floating labels with smooth animations
+4. **Navigation**:
+    - Sticky header with blur effect on scroll
+    - Minimal navigation - hidden until needed
+    - Breadcrumb trail for multi-step processes
+    - Bottom sheet/drawer for mobile
+5. **Data Visualization**:
+    - Animated chart reveals
+    - Interactive hover states
+    - Smooth transitions between views
+    - Accessibility-focused (screen reader support, keyboard navigation)
+
+**Layout Patterns:**
+
+- **Landing Page**: Hero section with compelling copy, subtle parallax, clear CTA
+- **Assessment Page**: Full-screen immersive experience, minimal distractions
+- **Results Page**: Dashboard-style with modular sections, expandable cards
+- **Colleague Comparison**: Split-screen or tabbed interface
+- **Stakeholder Map**: Full canvas with floating toolbar
+
+**Animations & Interactions:**
+
+- Page transitions: Smooth fade + slight scale
+- Element entrances: Staggered fade-up on scroll
+- Loading states: Elegant skeleton screens, pulsing loaders
+- Success states: Confetti or checkmark animations
+- 3D sphere: Smooth rotation, responsive to mouse/touch
+- Haptic feedback simulation on mobile
+
+**Responsive Design:**
+
+- Mobile-first approach
+- Breakpoints: 320px, 768px, 1024px, 1440px, 1920px
+- Touch-friendly tap targets (minimum 44x44px)
+- Optimized 3D graphics for mobile performance
+- Progressive Web App (PWA) capabilities
+
+## Technical Requirements
+
+**Frontend:**
+
+- React 18+ with Hooks
+- Vite for build tooling
+- TypeScript for type safety
+- Three.js or React Three Fiber for 3D visualization
+- Framer Motion or React Spring for animations
+- Recharts or D3.js for 2D charts (if needed)
+- Tailwind CSS for utility styling
+- React Router for navigation
+
+**Backend:**
+
+- Node.js with Express
+- PostgreSQL or Firebase for database
+- JWT authentication
+- RESTful API design
+- Input validation and sanitization
+
+**State Management:**
+
+- React Context API or Zustand for global state
+- React Query for server state management
+
+**Testing:**
+
+- Jest for unit tests
+- React Testing Library for component tests
+- Cypress for E2E tests
+
+**Performance:**
+
+- Code splitting and lazy loading
+- Image optimization
+- Memoization for expensive calculations
+- Service worker for offline capability
+- Lighthouse score target: 90+
+
+## User Journey
+
+1. **Welcome/Landing**: Brief intro to Business Chemistry, "Start Assessment" CTA
+2. **Assessment**: Progress through 19 questions with smooth UX
+3. **Results**: Animated reveal of personality breakdown with detailed analysis
+4. **Explore**: Navigate to assess colleagues or create stakeholder map
+5. **Colleague Assessment**: Add new colleague profiles
+6. **Comparison**: View colleague on 3D sphere, read compatibility analysis
+7. **Stakeholder Map**: Create and customize maps with saved profiles
+8. **Profile Management**: View history, export data, manage colleagues
+
+## Success Metrics
+
+- Assessment completion rate > 80%
+- Average session duration > 8 minutes
+- Colleague assessment: avg 3+ profiles per user
+- Return visit rate > 40% within 7 days
+- Mobile usability score > 85
+
+## Deliverables
+
+1. Fully functional web application
+2. Responsive design (mobile, tablet, desktop)
+3. User authentication system
+4. Database with proper schemas
+5. 3D personality visualization
+6. Colleague comparison tools
+7. Stakeholder mapping feature
+8. Clean, well-documented code
+9. README with setup instructions
+10. Deployment-ready build
+
+---
+
+**Build this application with attention to detail, smooth user experience, and a premium feel that reflects the quality of Apple and Airbnb products while maintaining the scientific rigor of the Business Chemistry framework.**
